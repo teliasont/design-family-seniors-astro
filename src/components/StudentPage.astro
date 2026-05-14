@@ -1,11 +1,102 @@
 ---
-const { name, image, favorite_emoji, github_permalink, github_profile, codepen_profile } = Astro.props;
+const { name, image, favorite_emoji, github_permalink, github_profile, codepen_profile, bio } = Astro.props;
+import '../styles/global.css';
 ---
 
-<img src={image} alt={name} />
-<h1><span>{favorite_emoji}</span> {name}</h1>
-<nav>
-  <a href={github_permalink} target="_blank" rel="noopener">Portfolio</a>
-  <a href={github_profile} target="_blank" rel="noopener">GitHub</a>
-  <a href={codepen_profile} target="_blank" rel="noopener">CodePen</a>
-</nav>
+<!-- The page with the individual student card -->
+
+
+<a href="/" class="back-to-home">Back to Home</a>
+<section class="card-grid">
+
+  <img src={image} alt={name} />
+  <span class="emoji"> {favorite_emoji}</span>
+  <h1>{name}</h1>
+  <p class="bio">{bio}</p>
+  <nav>
+    <a href={github_permalink} target="_blank" rel="noopener">Portfolio</a>
+    <a href={github_profile} target="_blank" rel="noopener">GitHub</a>
+    <a href={codepen_profile} target="_blank" rel="noopener">CodePen</a>
+  </nav>
+</section>
+
+<style>
+
+body{
+ /* background: linear-gradient(180deg, var(--bg-primary), var(--bg-secondary)); */
+}
+
+  
+  .back-to-home{
+    padding: 1em;
+    background-color: var(--bg-color);
+    width: fit-content;
+    font-size: 0.75em;
+    font-weight: 700;
+    border: 3px solid var(--text-color-body);
+  }
+  .bio{
+    grid-area: bio;
+    /* margin-top: 2%; */
+    width: 70%;
+    margin: 5% auto  
+  }
+
+
+.card-grid {
+   display: grid;
+  grid-template-columns: repeat(3, 1fr);
+ grid-template-areas: 
+    ". . emoji"
+    "image image image"
+    "name name name"
+    "bio bio bio"
+    "btn btn btn";
+  width: 70%;
+  margin: 2% auto;
+}
+  h1{
+    grid-area: name;
+    margin-top: -5%;
+    margin-left: 2%;
+    /* text-shadow: -4px -4px 0px var(--accent-1),
+                  4px 4px 0px var(--bg-color); */
+    
+  }
+ img {
+  aspect-ratio: 5/3;
+  grid-area: image;
+  width: 100%;
+  justify-self: center;
+  margin-top: 2%;
+  border: 15px solid var(--border-color);
+  object-fit: cover;
+ }
+ .emoji{
+   grid-area: emoji;
+   justify-self: end;
+   margin: 0 -2% -10% 0;
+   align-self: end;
+   scale: 3;
+
+ }
+ nav {
+  grid-area: btn;
+  display: flex;
+  justify-content: space-evenly;
+ }
+ nav a{
+    border: 5px solid var(--border-color);
+    /* background-color: var(--accent-1); */
+        background: var(--accent-1);
+             background: linear-gradient(320deg, var(--accent-1), var(--accent-1));
+
+
+    padding:  0.75em 2em;
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  }
+  nav a:hover{
+   transform: translateY(-5px);
+     background: linear-gradient(320deg, var(--coralish), var(--accent-1) 88%);
+  }
+</style>
