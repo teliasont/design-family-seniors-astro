@@ -7,11 +7,13 @@ import '../styles/global.css';
 <!-- The component for each student card on the home page -->
  
 <figure class="card">
+  <a href={`/${slug}`}>
   <img src={image} alt={name} loading="lazy" />
-  <figcaption class="card-name">
-    <a href={`/${slug}`}> {name}</a>
-    <span class="card-emoji">{favorite_emoji}</span>
-  </figcaption>
+    <figcaption class="card-name">
+      {name}
+      <span class="card-emoji">{favorite_emoji}</span>
+    </figcaption>
+  </a>
   <nav class="card-links">
     <a href={github_permalink} target="_blank" rel="noopener">Portfolio</a>
     <a href={github_profile} target="_blank" rel="noopener">GitHub</a>
@@ -32,10 +34,14 @@ import '../styles/global.css';
     background-color: var(--offwhite);
     border: 1.5em solid var(--text-color-body);
     width: 80%;
+    box-shadow: var(--darkblueish) -5px -5px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
   }
   .card a {
         color: var(--text-color-alt);
         text-align: center;
+        width: 100%;
   }
 
   .card img {
@@ -49,7 +55,10 @@ import '../styles/global.css';
   .card-name {
     text-align: center;
     font-size: 1.25rem;
-    }
+   /* font-family: 'Kalam', cursive; */
+   /* text-transform: none; */
+
+  }
 
   .card-emoji {
   display: block;
@@ -65,7 +74,7 @@ import '../styles/global.css';
 
   .card-links a {
     text-decoration: none;
-    color: goldenrod;
+    color: var(--accent-1);
     border-bottom: 1px solid currentColor;
   }
 
@@ -74,5 +83,10 @@ import '../styles/global.css';
     color: white;
   }
 
+  .card:hover {
+    transform: translateY(-5px);
+        box-shadow: var(--darkblueish) -10px -10px;
+
+  }
  
 </style>
