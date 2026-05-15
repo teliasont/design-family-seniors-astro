@@ -47,6 +47,10 @@ body {
   
 }
 
+footer{
+  text-align: center;
+}
+
 h1 {
   text-transform: uppercase;
   font-weight: var(--text-weight-heavy);
